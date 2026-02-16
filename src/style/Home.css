@@ -1,0 +1,122 @@
+.home {
+  height: 180vh;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.home .headContainer {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.headerContainer {
+  color: white;
+  width: auto;
+  margin-left: 4rem;
+}
+
+.home .headerContainer h1 {
+  font-size: 5rem;
+}
+
+.home .headerContainer p {
+  font-size: 2rem;
+}
+
+.home .headerContainer .main {
+  display: flex;
+  gap: 1.875rem;
+  margin-top: 1.25rem;
+}
+
+.home .headerContainer .main .icon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home .headerContainer .main p {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.home .headerContainer .main svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.home .headerContainer button {
+  background-color: black;
+  color: white;
+  border-radius: 1rem;
+  font-size: 2rem;
+  padding: 1rem;
+  border: none;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.home .bottom {
+  height: 90vh;
+}
+
+.home .bottom .bottomheader {
+  height: 40vh;
+  gap: 2rem;
+  display: flex;
+  color: white;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  background-color: rgba(255, 228, 196, 0.5);
+}
+
+@media (max-width: 600px) {
+  .home .headerContainer h1 {
+    font-size: 2rem;
+  }
+
+  .home .headerContainer {
+    margin-left: 1.4rem;
+  }
+  .home .headerContainer p {
+    font-size: 1rem;
+  }
+
+  .home .headerContainer .main {
+    display: block;
+  }
+
+  .home .bottom .bottomheader {
+    display: block;
+  }
+  .home .bottom .bottomheader h2 {
+    font-size: 1rem;
+  }
+  .home .bottom .bottomheader p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .home .bottom .bottomheader h2 {
+    font-size: 0.8rem;
+  }
+  .home .bottom .bottomheader p {
+    font-size: 0.6rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 850px) {
+  .home .bottom .bottomheader {
+    margin-top: 10rem;
+  }
+}
+
+@media (max-width:1200px) {
+  .home .bottom .bottomheader {
+    background-color: transparent;
+  }
+}
