@@ -1,0 +1,21 @@
+.auth {
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.auth .cards {
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+}
+
+.auth .btn {
+  background: linear-gradient(135deg, #4a4a7a, #6b6baa);
+  color: white;
+  border: none;
+}
+
+.auth .form {
+    color: white;
+}

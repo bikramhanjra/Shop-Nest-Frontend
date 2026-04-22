@@ -1,67 +1,52 @@
-import Ui from "../layout/Ui";
-import {
-  Box,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableBody,
-  Typography,
-  TableRow,
-  Paper,
-} from "@mui/material";
-import SupportAgentIcon from "@mui/icons-material/SupportAgent";
-import EmailIcon from "@mui/icons-material/Email";
-import CallIcon from "@mui/icons-material/Call";
 export default function Contact() {
   return (
-    <Ui>
-      <Box
-        sx={{
-          my: 8,
-          mx: 10,
-          "& h4": { fontWeight: "bold", mb: 1 },
-          "& p": { textAlign: "justify" },
-        }}
-      >
-        <Typography variant="h4" style={{color:"#545454"}}>Contact My Shop</Typography>
-        <p style={{color:"#545454"}}>
-          Have questions or feedback? We're here to help! Reach out to us for
-          reservations, catering, or general inquiries. Call, email, or
-          visit—we’d love to hear from you!
-        </p>
-      </Box>
-      <Box sx={{m:3}}>
-        <TableContainer component={Paper}>
-          <TableHead aria-label="contact table">
-            <TableRow>
-              <TableCell sx={{bgcolor:'#545454', color:'white', width:'100vw', fontSize:'2rem'}}>Contact Details</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            <TableRow>
-              <TableCell sx={{ width:'100vw', color:"#545454", fontSize:'1.5rem', '@media (max-width:600px)':{
-                fontSize:'1rem'
-              }}}>
-                <SupportAgentIcon/> 1800-0000-000 (tollfree)
-              </TableCell>
-            </TableRow>
-             <TableRow>
-              <TableCell sx={{ width:'100vw', color:"#545454",fontSize:'1.5rem', '@media (max-width:600px)':{
-                fontSize:'1rem'
-              }}}>
-                <EmailIcon/> shopNest@gmail.com
-              </TableCell>
-            </TableRow>
-             <TableRow>
-              <TableCell sx={{ width:'100vw', fontSize:'1.5rem', color:"#545454",'@media (max-width:600px)':{
-                fontSize:'1rem'
-              }}}>
-                <CallIcon/> 9090080800
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        </TableContainer>
-      </Box>
-    </Ui>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-12">
+      <div className="w-full max-w-5xl bg-white rounded-2xl shadow-lg grid md:grid-cols-2 overflow-hidden">
+        {/* LEFT INFO */}
+        <div className="bg-black text-white p-8 flex flex-col justify-center">
+          <h2 className="text-4xl font-bold mb-4">Contact ShopNest</h2>
+          <p className="mb-6 ">
+            Have questions, feedback, or need help? We’d love to hear from you.
+          </p>
+
+          <div className="space-y-3">
+            <p>📍Punjab, India</p>
+            <p>📧 support@shopnest.com</p>
+            <p>📞 +91 13131 31313</p>
+          </div>
+        </div>
+
+        <div className="p-8">
+          <h3 className="text-2xl font-semibold mb-6">Send Message</h3>
+
+          <form className="space-y-4">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+
+            <textarea
+              rows="4"
+              placeholder="Your Message"
+              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+            ></textarea>
+
+            <button
+              type="submit"
+              className="w-full bg-black text-white py-3 rounded-xl hover:bg-green-700"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 }

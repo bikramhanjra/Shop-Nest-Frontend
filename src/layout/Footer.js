@@ -1,33 +1,73 @@
-import { Box, Typography } from '@mui/material'
-import InstagramIcon from '@mui/icons-material/Instagram';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import YouTubeIcon from '@mui/icons-material/YouTube';
-import GitHubIcon from '@mui/icons-material/GitHub';
+import { Link } from "react-router-dom";
+import "../style/footer.css"
+
 export default function Footer() {
   return (
-    <Box sx={{textAlign:'center', backgroundColor: '#545454', color:'white', p:3}}>
-        <Box sx={{margin:2,
-            "& svg" :{
-                fontSize:'60px',
-                cursor:'pointer',
-                marginRight:'2'
-            },
-            "& svg:hover":{
-                color:'goldenrod',
-                transform:'translateX(5px)',
-                transition:'all 400ms'
-            }
-        }}>
-            <InstagramIcon/>
-            <TwitterIcon/>
-            <YouTubeIcon/>
-            <GitHubIcon/>
-        </Box>
-        <Typography variant='h5' sx={{'@media (max-width:600px)':{
-            fontSize:'1rem'
-        }}}>
-            All Right Reserved &copy; ecommerce
-        </Typography>
-    </Box>
-  )
+    <div className="container-fluid bg-dark text-light">
+      <footer className="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 border-top">
+
+        <div className="col mb-3">
+          <h5>ShopNest</h5>
+          <p className="text-secondary">© {new Date().getFullYear()}</p>
+        </div>
+
+        <div className="col mb-3"></div>
+
+        <div className="col mb-3">
+          <h5>Quick Links</h5>
+          <ul className="nav flex-column">
+            <li className="nav-item mb-2">
+              <Link to="/" className="nav-link p-0 text-secondary">
+                Home
+              </Link>
+            </li>
+            <li className="nav-item mb-2">
+              <Link to="/products" className="nav-link p-0 text-secondary">
+                Products
+              </Link>
+            </li>
+            <li className="nav-item mb-2">
+              <Link to="/contact" className="nav-link p-0 text-secondary">
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+
+        <div className="col mb-3">
+          <h5>Help</h5>
+          <ul className="nav flex-column">
+            <li className="nav-item mb-2">
+              <Link to="/faq" className="nav-link p-0 text-secondary">
+                FAQs
+              </Link>
+            </li>
+            <li className="nav-item mb-2">
+              <Link to="/support" className="nav-link p-0 text-secondary">
+                Support
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="col mb-3">
+          <h5>About</h5>
+          <ul className="nav flex-column">
+            <li className="nav-item mb-2">
+              <Link to="/about" className="nav-link p-0 text-secondary">
+                Company
+              </Link>
+            </li>
+            <li className="nav-item mb-2">
+              <Link to="/careers" className="nav-link p-0 text-secondary">
+                Careers
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+      </footer>
+    </div>
+  );
 }

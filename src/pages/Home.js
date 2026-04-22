@@ -1,4 +1,3 @@
-import Ui from "../layout/Ui";
 import homeimgage from "../images/model.jpg";
 import { Link } from "react-router-dom";
 import "../style/Home.css";
@@ -6,15 +5,15 @@ import SwipeRightAltIcon from "@mui/icons-material/SwipeRightAlt";
 import StoreIcon from "@mui/icons-material/Store";
 import Button from "@mui/material/Button";
 import { BackIcon, ShieldCheckIcon, TruckIcon } from "../style/icon";
-import Details from "./Details";
 import { Box } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import DiscountOutlinedIcon from "@mui/icons-material/DiscountOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
+import Product from "./Product";
 
 export default function Home() {
   return (
-    <Ui>
+    <>
       <Box className="home" style={{ backgroundImage: `url(${homeimgage})` }}>
         <div className="headContainer">
           <div className="headerContainer">
@@ -27,7 +26,6 @@ export default function Home() {
                 style={{
                   fontSize: "1rem",
                   borderRadius: "2rem",
-                  backgroundColor: "#363737",
                   marginRight: "2rem",
                 }}
               >
@@ -41,7 +39,6 @@ export default function Home() {
                 style={{
                   fontSize: "1rem",
                   borderRadius: "2rem",
-                  backgroundColor: "#363737",
                 }}
                 endIcon={<StoreIcon />}
               >
@@ -104,7 +101,7 @@ export default function Home() {
           </div>
         </div>
       </Box>
-      <Details />
-    </Ui>
+      <Product/>
+    </>
   );
 }
