@@ -11,13 +11,14 @@
 }
 
 .headerContainer {
-  color: white;
+  color: black;
   width: auto;
   margin-left: 4rem;
 }
 
 .home .headerContainer h1 {
   font-size: 5rem;
+  font-weight: 600;
 }
 
 .home .headerContainer p {
@@ -65,13 +66,13 @@
   height: 40vh;
   gap: 2rem;
   display: flex;
-  color: white;
+  color: black;
   align-items: center;
   justify-content: center;
   margin-top: 8rem;
   padding-left: 2rem;
   padding-right: 2rem;
-  background-color: rgba(255, 228, 196, 0.5);
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 600px) {

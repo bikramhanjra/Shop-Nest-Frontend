@@ -22,7 +22,7 @@ export default function Footer() {
               </Link>
             </li>
             <li className="nav-item mb-2">
-              <Link to="/products" className="nav-link p-0 text-secondary">
+              <Link to="/product" className="nav-link p-0 text-secondary">
                 Products
               </Link>
             </li>
@@ -39,12 +39,12 @@ export default function Footer() {
           <h5>Help</h5>
           <ul className="nav flex-column">
             <li className="nav-item mb-2">
-              <Link to="/faq" className="nav-link p-0 text-secondary">
+              <Link to="/contact" className="nav-link p-0 text-secondary">
                 FAQs
               </Link>
             </li>
             <li className="nav-item mb-2">
-              <Link to="/support" className="nav-link p-0 text-secondary">
+              <Link to="/contact" className="nav-link p-0 text-secondary">
                 Support
               </Link>
             </li>
@@ -60,7 +60,7 @@ export default function Footer() {
               </Link>
             </li>
             <li className="nav-item mb-2">
-              <Link to="/careers" className="nav-link p-0 text-secondary">
+              <Link to="/about" className="nav-link p-0 text-secondary">
                 Careers
               </Link>
             </li>

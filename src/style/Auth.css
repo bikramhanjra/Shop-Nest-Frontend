@@ -8,12 +8,17 @@
   background-repeat: no-repeat;
   background-size: cover;
   color: white;
+  border-radius: 4rem;
 }
 
 .auth .btn {
-  background: linear-gradient(135deg, #4a4a7a, #6b6baa);
+  background: linear-gradient(135deg, #1e2a38, #3e5871);
   color: white;
   border: none;
+}
+
+.auth .btn:hover {
+  background: linear-gradient(135deg, #3e5871, #1e2a38);
 }
 
 .auth .form {

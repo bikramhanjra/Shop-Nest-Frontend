@@ -18,7 +18,7 @@ import { snackbarOpen, snackbarClose } from "../redux/user/snackbarSlice";
 import Snackbar from "@mui/material/Snackbar";
 import { userSignup, resetUser } from "../redux/user/signupSlice";
 import api from "../api/axiosInstance";
-import img from "../images/grey-purple.png";
+import img from "../images/login.jpg";
 
 export default function SignIn() {
   const inputStyle = {
@@ -63,9 +63,8 @@ export default function SignIn() {
     try {
       const res = await api.post("/user", user);
       const data = await res.data;
-      console.log("this is data", data);
       if (data.success === true) {
-        handleOpen("User Added");
+        handleOpen(data.message);
         setTimeout(() => {
           navigate("/");
         }, 2000);
@@ -80,6 +79,7 @@ export default function SignIn() {
       }
     }
   };
+
   return (
     <>
       <CssBaseline />

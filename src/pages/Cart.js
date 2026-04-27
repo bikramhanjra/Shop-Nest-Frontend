@@ -5,6 +5,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useSelector, useDispatch } from "react-redux";
+import {useNavigate} from "react-router-dom"
 import {
   decreaseQty,
   increaseQty,
@@ -15,12 +16,19 @@ import {
 import { setOpen } from "../redux/cart/drawerSlice";
 
 export default function Cart() {
+
   const cartItem = useSelector((state) => state.cartItem.cartItem);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const open = useSelector((state) => state.drawer.open);
+
   const toggleDrawer = (value) => () => {
     dispatch(setOpen(value));
   };
+
+  const handleBuyNow = () =>{
+    navigate("/checkout")
+  }
 
   const total = cartItem?.reduce((acc, item) => acc + item.price * item.qty, 0);
   return (
@@ -137,11 +145,13 @@ export default function Cart() {
               borderTop: "1px solid #ddd",
             }}
           >
-            <Typography variant="h6">Total: ₹{total}</Typography>
+            <Typography variant="h6">Total: ₹{total.toFixed(2)}</Typography>
 
             <Button
               variant="contained"
               fullWidth
+              onClick={handleBuyNow}
+              disabled={cartItem.length === 0}
               sx={{ marginTop: "10px", backgroundColor: "black" }}
             >
               Buy Now

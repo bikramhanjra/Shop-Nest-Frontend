@@ -18,7 +18,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { userLogin } from "../redux/user/loginSlice";
 import { snackbarOpen, snackbarClose } from "../redux/user/snackbarSlice";
 import api from "../api/axiosInstance";
-import img from "../images/grey-purple.png";
+import img from "../images/login.jpg";
 
 export default function Login() {
   const inputStyle = {
@@ -168,7 +168,7 @@ export default function Login() {
 
             <Typography sx={{ textAlign: "center", mt: 1 }}>
               Don’t have an account?{" "}
-              <Link href="/signup" variant="body2">
+              <Link href="/signup" variant="body">
                 Sign up
               </Link>
             </Typography>

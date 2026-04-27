@@ -4,7 +4,9 @@ import signupSlice from "./user/signupSlice";
 import snackbarSlice from "./user/snackbarSlice";
 import productSlice from "./product/productSlice";
 import cartItemSlice from "./cart/cartItemSlice";
-import drawerSlice  from "./cart/drawerSlice";
+import drawerSlice from "./cart/drawerSlice";
+import mailSlice from "./mail/mailSlice";
+import addressSlice from "./address/addressSlice";
 
 export default configureStore({
   reducer: {
@@ -14,5 +16,7 @@ export default configureStore({
     product: productSlice,
     cartItem: cartItemSlice,
     drawer: drawerSlice,
+    mail: mailSlice,
+    address: addressSlice,
   },
 });

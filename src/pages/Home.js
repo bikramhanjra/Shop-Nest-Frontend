@@ -1,4 +1,4 @@
-import homeimgage from "../images/model.jpg";
+import homeimgage from "../images/Model.png";
 import { Link } from "react-router-dom";
 import "../style/Home.css";
 import SwipeRightAltIcon from "@mui/icons-material/SwipeRightAlt";
@@ -19,7 +19,7 @@ export default function Home() {
           <div className="headerContainer">
             <h1>New Collection 2026</h1>
             <p>Grab great quality products</p>
-            <Link to="/menu" style={{ textDecoration: "none" }}>
+            <Link to="/product" style={{ textDecoration: "none" }}>
               <Button
                 variant="contained"
                 endIcon={<SwipeRightAltIcon />}
@@ -33,7 +33,7 @@ export default function Home() {
               </Button>
             </Link>
 
-            <Link to="/menu" style={{ textDecoration: "none" }}>
+            <Link to="/product" style={{ textDecoration: "none" }}>
               <Button
                 variant="contained"
                 style={{

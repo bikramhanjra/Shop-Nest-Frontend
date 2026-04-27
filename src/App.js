@@ -9,6 +9,8 @@ import Product from "./pages/Product";
 import ScrollToTop from "./layout/ScrollTop.js";
 import Ui from "./layout/Ui.js";
 import AboutUs from "./pages/AboutUs.js";
+import Checkout from "./pages/CheckOut.js";
+import Profile from "./pages/Profile.js";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/product" element={<Product />} />
             <Route path="/about" element={<AboutUs />} />
+            <Route path="/checkout" element={<Checkout/>} />
+            <Route path="/profile" element={<Profile/>} />
             <Route path="*" element={<PageNotFound />} />
           </Route>
         </Routes>
