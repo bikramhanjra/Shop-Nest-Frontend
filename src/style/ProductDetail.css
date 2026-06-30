@@ -1,0 +1,267 @@
+.detail-container {
+  width: 90%;
+  margin: 50px auto;
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.detail-image {
+  flex: 0 0 45%;
+  max-width: 45%;
+}
+
+.image-gallery {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.thumbnail-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.thumbnail:hover {
+  transform: scale(1.05);
+  border-color: black;
+}
+
+.thumbnail.active {
+  border-color: black;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.main-image-wrapper {
+  flex: 1;
+  position: relative;
+  height: 500px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 45px;
+  height: 45px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  transition: 0.2s;
+}
+
+.arrow-btn:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.arrow-btn.left {
+  left: 15px;
+}
+
+.arrow-btn.right {
+  right: 15px;
+}
+
+
+.detail-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.detail-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+.detail-category {
+  background: #f3f4f6;
+
+  padding: 8px 16px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #374151;
+}
+
+.detail-discount {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 4px 10px;
+  border-radius: 20px;
+
+  font-size: 16px;
+
+  font-weight: 700;
+}
+
+.detail-title {
+  font-weight: 400 !important;
+  color: #111827 !important;
+}
+
+.detail-rating {
+  display: inline-block !important;
+  width: fit-content;
+
+  background-color: #fef3c7;
+  color: #f59e0b !important;
+
+  padding: 8px 16px;
+  border-radius: 20px;
+
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.detail-discount-price {
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  color: #111827 !important;
+}
+
+.detail-original-price {
+  font-size: 22px !important;
+  color: #9ca3af !important;
+  text-decoration: line-through;
+}
+
+.detail-description {
+  color: #4b5563 !important;
+  line-height: 1.8 !important;
+  font-size: 16px !important;
+}
+
+
+.add-btn {
+  width: 220px !important;
+
+  height: 50px !important;
+
+  font-size: 16px !important;
+
+  font-weight: 600 !important;
+
+  border-radius: 12px !important;
+
+  text-transform: none !important;
+  background: linear-gradient(135deg, #111827, #374151) !important;
+  color: white !important;
+}
+
+.add-btn:hover {
+ background: #000;
+  transform: translateY(-2px);
+}
+
+
+@media (max-width: 900px) {
+  .detail-container {
+    flex-direction: column;
+
+    padding: 20px;
+  }
+
+  .detail-image {
+    max-width: 100%;
+
+    width: 100%;
+  }
+
+  .image-gallery {
+    flex-direction: column-reverse;
+  }
+
+  .thumbnail-container {
+    flex-direction: row;
+
+    overflow-x: auto;
+
+    width: 100%;
+  }
+
+  .thumbnail {
+    flex-shrink: 0;
+  }
+
+  .main-image-wrapper {
+    height: 350px;
+  }
+
+  .detail-info {
+    width: 100%;
+  }
+
+  .detail-price-row {
+    flex-wrap: wrap;
+  }
+
+  .add-btn {
+    width: 100% !important;
+  }
+}

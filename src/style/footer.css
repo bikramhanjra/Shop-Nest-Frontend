@@ -1,5 +1,4 @@
 .footer {
-    /* height: 100vh; */
-  background-color: black;
+  background: linear-gradient(135deg, #111827, #374151);
   color: white;
 }

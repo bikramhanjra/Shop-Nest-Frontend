@@ -14,8 +14,7 @@ import { useEffect } from "react";
 import "../style/Auth.css";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { snackbarOpen, snackbarClose } from "../redux/user/snackbarSlice";
-import Snackbar from "@mui/material/Snackbar";
+import { snackbarOpen} from "../redux/user/snackbarSlice";
 import { userSignup, resetUser } from "../redux/user/signupSlice";
 import api from "../api/axiosInstance";
 import img from "../images/login.jpg";
@@ -34,7 +33,6 @@ export default function SignIn() {
     },
   };
   const user = useSelector((state) => state.signup.user);
-  const snackbar = useSelector((state) => state.snackbar.snackbar);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -48,9 +46,6 @@ export default function SignIn() {
     dispatch(snackbarOpen({ message: message }));
   };
 
-  const handleClose = () => {
-    dispatch(snackbarClose());
-  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -66,7 +61,7 @@ export default function SignIn() {
       if (data.success === true) {
         handleOpen(data.message);
         setTimeout(() => {
-          navigate("/");
+          navigate("/login");
         }, 2000);
       }
       dispatch(resetUser());
@@ -89,17 +84,6 @@ export default function SignIn() {
         className="auth"
         sx={{ minHeight: "100vh", backgroundImage: `url(${img})` }}
       >
-        <Snackbar
-          anchorOrigin={{
-            vertical: snackbar.vertical,
-            horizontal: snackbar.horizontal,
-          }}
-          open={snackbar.open}
-          onClose={handleClose}
-          message={snackbar.message}
-          key={snackbar.vertical + snackbar.horizontal}
-          autoHideDuration={5000}
-        />
         <Card
           className="cards"
           sx={{

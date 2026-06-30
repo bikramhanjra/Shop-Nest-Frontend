@@ -10,17 +10,15 @@ const apiInstance = axios.create({
 apiInstance.interceptors.request.use(
   function (config) {
     const token = localStorage.getItem("token");
-
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-
     return config;
   },
   function (error) {
     console.log("this is error", error);
     return Promise.reject(error);
-  }
+  },
 );
 
 apiInstance.interceptors.response.use(
@@ -29,8 +27,17 @@ apiInstance.interceptors.response.use(
   },
   function (error) {
     console.log("this is an error ", error);
-    return Promise.reject(error.response.data);
-  }
+
+    if (error.response && error.response.status === 401) {
+      const message = error.response.data?.message;
+
+      if (message === "Token Expired" || message === "Invalid token") {
+        localStorage.removeItem("token");
+        window.location.href = "/login";
+      }
+    }
+    return Promise.reject(error.response?.data || error);
+  },
 );
 
 export default apiInstance;

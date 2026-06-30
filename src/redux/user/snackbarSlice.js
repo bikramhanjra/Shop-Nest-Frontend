@@ -21,9 +21,12 @@ export const snackbarSlice = createSlice({
     snackbarClose: (state) => {
       state.snackbar.open = false;
     },
+    resetSnackbar: (state) =>{
+      state.snackbar = initialState.snackbar
+    }
   },
 });
 
-export const { snackbarOpen, snackbarClose } = snackbarSlice.actions;
+export const { snackbarOpen, snackbarClose, resetSnackbar } = snackbarSlice.actions;
 
 export default snackbarSlice.reducer;

@@ -9,7 +9,7 @@ const initialState = {
     state: "",
     country: "",
     postCode: "",
-    phoneCode: "+91",
+    phoneCode: "",
     email: "",
     phoneNumber: "",
   },
@@ -21,7 +21,10 @@ export const addressSlice = createSlice({
   reducers: {
     setAddress: (state, action) => {
       const { name, value } = action.payload;
-      state.address[name] = value;
+      state.address = {
+        ...state.address,
+        [name]: value,
+      };
     },
     resetAddress: (state) => {
       state.address = initialState.address;

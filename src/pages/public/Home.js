@@ -1,10 +1,10 @@
-import homeimgage from "../images/Model.png";
+import homeimgage from "../../images/Model.png";
 import { Link } from "react-router-dom";
-import "../style/Home.css";
+import "../../style/Home.css";
 import SwipeRightAltIcon from "@mui/icons-material/SwipeRightAlt";
 import StoreIcon from "@mui/icons-material/Store";
 import Button from "@mui/material/Button";
-import { BackIcon, ShieldCheckIcon, TruckIcon } from "../style/icon";
+import { BackIcon, ShieldCheckIcon, TruckIcon } from "../../style/icon";
 import { Box } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import DiscountOutlinedIcon from "@mui/icons-material/DiscountOutlined";

@@ -1,21 +1,16 @@
 import { useSelector, useDispatch } from "react-redux";
-import { setMailer, resetMail } from "../redux/mail/mailSlice";
-import api from "../api/axiosInstance";
-import { snackbarOpen, snackbarClose } from "../redux/user/snackbarSlice";
-import Snackbar from "@mui/material/Snackbar";
+import { setMailer, resetMail } from "../../redux/mail/mailSlice";
+import api from "../../api/axiosInstance";
+import { snackbarOpen} from "../../redux/user/snackbarSlice";
 
 export default function Contact() {
   const mail = useSelector((state) => state.mail.mailDetails);
-  const snackbar = useSelector((state) => state.snackbar.snackbar);
   const dispatch = useDispatch();
 
   const handleOpen = (message) => {
     dispatch(snackbarOpen({ message: message }));
   };
 
-  const handleClose = () => {
-    dispatch(snackbarClose());
-  };
 
   const handleMail = async (e) => {
     e.preventDefault();
@@ -25,7 +20,7 @@ export default function Contact() {
       if (data.success === true) {
         handleOpen(data.message);
         setTimeout(() => {
-           dispatch(resetMail());
+          dispatch(resetMail());
         }, 1000);
       }
     } catch (err) {
@@ -44,19 +39,14 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-12">
-      <Snackbar
-        anchorOrigin={{
-          vertical: snackbar.vertical,
-          horizontal: snackbar.horizontal,
-        }}
-        open={snackbar.open}
-        onClose={handleClose}
-        message={snackbar.message}
-        key={snackbar.vertical + snackbar.horizontal}
-        autoHideDuration={5000}
-      />
       <div className="w-full max-w-5xl bg-white rounded-2xl shadow-lg grid md:grid-cols-2 overflow-hidden">
-        <div className="bg-black text-white p-8 flex flex-col justify-center">
+        <div
+          className=" text-white p-8 flex flex-col justify-center"
+          style={{
+            background: "linear-gradient(135deg, #111827, #374151)",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+          }}
+        >
           <h2 className="text-4xl font-bold mb-4">Contact ShopNest</h2>
           <p className="mb-6 ">
             Have questions, feedback, or need help? We’d love to hear from you.
@@ -70,7 +60,9 @@ export default function Contact() {
         </div>
 
         <div className="p-8">
-          <h3 className="text-2xl font-semibold mb-6">Send Message</h3>
+          <h3 className="text-2xl font-semibold mb-6 !text-[#111827]">
+            Send Message
+          </h3>
 
           <form className="space-y-4">
             <input
@@ -79,7 +71,7 @@ export default function Contact() {
               name="name"
               value={mail.name}
               onChange={handleChange}
-              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-grey-900"
             />
 
             <input
@@ -88,7 +80,7 @@ export default function Contact() {
               name="email"
               value={mail.email}
               onChange={handleChange}
-              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-grey-900"
             />
 
             <textarea
@@ -97,12 +89,16 @@ export default function Contact() {
               name="message"
               value={mail.message}
               onChange={handleChange}
-              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-grey-900"
             ></textarea>
 
             <button
               type="submit"
               className="w-full bg-black text-white py-3 rounded-xl hover:bg-green-700"
+              style={{
+                background: "linear-gradient(135deg, #111827, #374151)",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+              }}
               onClick={handleMail}
             >
               Send Message

@@ -1,107 +1,233 @@
-.product-main {
-  width: 99vw;
-  min-height: 100vh;
+.product-page {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px 0;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.product-main {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
   box-sizing: border-box;
+  background: #f5f7fb;
 }
 
 .product-main h1 {
-  color: #363737;
-  font-size: 4rem;
-  margin-bottom: 2rem;
+  text-align: center;
+  color: #1f2937;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  font-weight: 700;
 }
+
 
 .card-container {
-  width: 90vw;
+  width: 95%;
+  margin: auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  border: 2px solid #363737;
-  border-radius: 1rem;
-  padding: 20px;
-  box-sizing: border-box;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  cursor: pointer;
 }
 
+
 .card {
-  width: 100%;
-  height: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #fff;
-  transition: 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 .card img {
   width: 100%;
-  height: 180px;
+  height: 240px;
   object-fit: cover;
+  background: #f3f4f6;
 }
 
 .card-body {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 10px;
+  flex: 1;
 }
+
 
 .card-title {
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 5px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+  min-height: 30px;
 }
 
-.card-text {
-  font-size: 14px;
-  color: #555;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  margin-bottom: 10px;
+
+
+
+.discount {
+  display: inline-block;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
 }
+
+
+.price-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+.discount-price {
+  font-size: 1.1rem !important;
+  color: #111827 !important;
+  margin: 0 !important;
+  font-weight: 600 !important;
+}
+
+
+.original-price {
+  font-size: 1.1rem !important;
+  font-weight: 100 !important;
+  color: #6b7280 !important;
+  text-decoration: line-through;
+  margin: 0 !important;
+}
+
+.card-body p {
+  color: #6b7280;
+  font-size: 0.92rem;
+
+  margin: 0;
+  padding: 0;
+
+  min-height: 40px;
+  line-height: 1.4;
+}
+
 
 .card-body .btn {
-  margin-top: auto;
-  color: white;
-  background-color: black;
+  width: 100%;
+  padding: 12px;
   border: none;
-  padding: 8px;
-  border-radius: 6px;
-  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin-top: 10px;
+  background: linear-gradient(
+    135deg,
+    #111827,
+    #374151
+  );
+
+  color: white;
+
+  font-size: 1rem;
+  font-weight: 600;
+
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .card-body .btn:hover {
-  background-color: #333;   
-  color: #fff;              
-  transform: scale(1.05);   
+  transform: scale(1.02);
+
+  background: linear-gradient(
+    135deg,
+    #000000,
+    #1f2937
+  );
+}
+
+
+.buttom {
+  margin-top: 40px
 }
 
 .buttom .btn {
-  margin-top: auto;
+  padding: 12px 30px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #111827,
+    #374151
+  );
+
   color: white;
-  background-color: black;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
 }
 
-@media (max-width: 1024px) {
+.buttom .btn:hover {
+  background: #000;
+  transform: translateY(-2px);
+}
+
+
+@media (max-width: 1200px) {
+  .card-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
   .card-container {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-main h1 {
+    font-size: 2.5rem;
+  }
+
+  .discount-price {
+    font-size: 1.4rem;
   }
 }
 
 @media (max-width: 600px) {
   .card-container {
     grid-template-columns: repeat(1, 1fr);
+  }
+
+  .product-main h1 {
+    font-size: 2rem;
+  }
+
+  .card img {
+    height: 220px;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+  }
+
+  .discount-price {
+    font-size: 1.3rem;
+  }
+
+  .original-price {
+    font-size: 0.85rem !important;
+  }
+
+  .card-body p {
+    font-size: 0.85rem;
   }
 }

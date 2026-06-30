@@ -6,12 +6,15 @@ import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import InputBase from "@mui/material/InputBase";
-import Badge from "@mui/material/Badge";
 import MenuItem from "@mui/material/MenuItem";
 import Menu from "@mui/material/Menu";
-import Logo from "../images/ShopNest.png";
+import Logo from "../images/logo.png";
 import SearchIcon from "@mui/icons-material/Search";
 import AccountCircle from "@mui/icons-material/AccountCircle";
+import HomeIcon from '@mui/icons-material/Home';
+import InfoIcon from '@mui/icons-material/Info';
+import ContactSupportIcon from '@mui/icons-material/ContactSupport';
+import InventoryIcon from '@mui/icons-material/Inventory';
 import MoreIcon from "@mui/icons-material/MoreVert";
 import { Link } from "react-router-dom";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
@@ -51,7 +54,6 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   color: "inherit",
   "& .MuiInputBase-input": {
     padding: theme.spacing(1, 1, 1, 0),
-    // vertical padding + font size from searchIcon
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
     transition: theme.transitions.create("width"),
     width: "100%",
@@ -81,7 +83,11 @@ export default function PrimarySearchAppBar() {
   const handleMenuClose = () => {
     setAnchorEl(null);
     handleMobileMenuClose();
-    navigate("/profile")
+    navigate("/profile");
+  };
+  const handleMenu2Close = () => {
+    setAnchorEl(null);
+    handleMobileMenuClose();
   };
 
   const handleMobileMenuOpen = (event) => {
@@ -91,8 +97,9 @@ export default function PrimarySearchAppBar() {
   const handleLogOut = () => {
     localStorage.removeItem("token");
     dispatch(resetUser());
-    navigate("/");
+    navigate("/login");
   };
+
 
   const menuId = "primary-search-account-menu";
   const renderMenu = (
@@ -112,7 +119,7 @@ export default function PrimarySearchAppBar() {
       onClose={handleMenuClose}
     >
       <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-      <MenuItem onClick={handleMenuClose}>My account</MenuItem>
+      <MenuItem onClick={handleMenu2Close}>My account</MenuItem>
       <MenuItem onClick={handleLogOut}>Log out</MenuItem>
     </Menu>
   );
@@ -136,11 +143,30 @@ export default function PrimarySearchAppBar() {
     >
       <MenuItem>
         <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-          <Badge badgeContent={4} color="error">
-            <ShoppingCartIcon />
-          </Badge>
+          <HomeIcon/>
         </IconButton>
-        <p>Cart</p>
+        <p>Home</p>
+      </MenuItem>
+
+      <MenuItem>
+        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
+          <InfoIcon/>
+        </IconButton>
+        <p>About</p>
+      </MenuItem>
+
+      <MenuItem>
+        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
+          <ContactSupportIcon/>
+        </IconButton>
+        <p>Contact Us</p>
+      </MenuItem>
+
+      <MenuItem>
+        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
+          <InventoryIcon/>
+        </IconButton>
+        <p>Product</p>
       </MenuItem>
 
       <MenuItem onClick={handleProfileMenuOpen}>
@@ -160,7 +186,13 @@ export default function PrimarySearchAppBar() {
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static" style={{ backgroundColor: "black" }}>
+      <AppBar
+        position="static"
+        sx={{
+          background: "linear-gradient(135deg, #111827, #374151)",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        }}
+      >
         <Toolbar>
           <Link to="/">
             <img src={Logo} alt="ShopNest Logo" className="nav-logo" />
@@ -174,7 +206,10 @@ export default function PrimarySearchAppBar() {
             ShopNest
           </Typography>
 
-          <Box sx={{ display: { xs: "none", md: "flex" }, gap: 3 }}>
+          <Box
+            className="nav-links"
+            sx={{ display: { xs: "none", md: "flex" } }}
+          >
             <Link to="/" style={{ textDecoration: "none", color: "white" }}>
               Home
             </Link>
@@ -197,7 +232,7 @@ export default function PrimarySearchAppBar() {
               Contact Us
             </Link>
             <Link
-              onClick={()=> dispatch(setOpen(true))}
+              onClick={() => dispatch(setOpen(true))}
               style={{
                 textDecoration: "none",
                 color: "white",
@@ -208,7 +243,7 @@ export default function PrimarySearchAppBar() {
             </Link>
           </Box>
 
-          <Search>
+          <Search className="search-bar">
             <SearchIconWrapper>
               <SearchIcon />
             </SearchIconWrapper>

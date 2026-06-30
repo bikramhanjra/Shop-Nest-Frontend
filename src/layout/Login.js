@@ -10,15 +10,15 @@ import {
   Card,
   Stack,
 } from "@mui/material";
-import Snackbar from "@mui/material/Snackbar";
 import { useEffect } from "react";
 import "../style/Auth.css";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { userLogin } from "../redux/user/loginSlice";
-import { snackbarOpen, snackbarClose } from "../redux/user/snackbarSlice";
+import { snackbarOpen } from "../redux/user/snackbarSlice";
 import api from "../api/axiosInstance";
 import img from "../images/login.jpg";
+import { addRole } from "../redux/user/roleSlice";
 
 export default function Login() {
   const inputStyle = {
@@ -34,22 +34,19 @@ export default function Login() {
     },
   };
   const user = useSelector((state) => state.login.user);
-  const snackbar = useSelector((state) => state.snackbar.snackbar);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (localStorage.getItem("token")) {
-      navigate("/home");
+      navigate("/");
     }
   });
+
   const handleOpen = (message) => {
     dispatch(snackbarOpen({ message: message }));
   };
 
-  const handleClose = () => {
-    dispatch(snackbarClose());
-  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -61,14 +58,14 @@ export default function Login() {
     try {
       const res = await api.post("/user/login", user);
       const userRes = res.data;
-      console.log("this is userres", res);
-
       if (userRes.success === true) {
         localStorage.setItem("token", userRes.data);
         if (userRes.role === "admin") {
-          navigate("/home");
+          navigate("/adminPanel")
+          localStorage.setItem("role", userRes.role)
+          dispatch(addRole(userRes.role))
         } else {
-          navigate("/home");
+          navigate("/");
         }
       }
     } catch (err) {
@@ -85,17 +82,6 @@ export default function Login() {
   return (
     <>
       <CssBaseline />
-      <Snackbar
-        anchorOrigin={{
-          vertical: snackbar.vertical,
-          horizontal: snackbar.horizontal,
-        }}
-        open={snackbar.open}
-        onClose={handleClose}
-        message={snackbar.message}
-        key={snackbar.vertical + snackbar.horizontal}
-        autoHideDuration={5000}
-      />
       <Stack
         alignItems="center"
         justifyContent="center"
