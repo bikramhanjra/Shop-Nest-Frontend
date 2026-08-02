@@ -21,6 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { setProduct } from "../../redux/product/productSlice";
 import { getProducts } from "../../service/AdminProductService";
 import { resetForm } from "../../redux/product/adminProductSlice";
+import { snackbarOpen } from "../../redux/user/snackbarSlice";
 
 const getStatusStyles = (status) => {
   if (status === "Active") {
@@ -41,7 +42,7 @@ export default function AdminProducts() {
       );
 
       const filteredProduct = products.filter(
-        (product) => product.id !== deleteResponse.data.data,
+        (product) => product._id !== deleteResponse.data.data,
       );
       dispatch(setProduct(filteredProduct));
     } catch (error) {
@@ -50,13 +51,13 @@ export default function AdminProducts() {
   };
 
   const handleUpdate = (id) => {
-    navigate(`/adminPanel/products/edit/${id}`)
+    navigate(`/adminPanel/products/edit/${id}`);
   };
 
-  const handleAddBtn = () =>{
+  const handleAddBtn = () => {
     dispatch(resetForm());
     navigate("/adminPanel/products/add");
-  }
+  };
   const columns = [
     {
       field: "image",
@@ -145,45 +146,54 @@ export default function AdminProducts() {
       ),
     },
     {
-  field: "actions",
-  headerName: "ACTIONS",
-  width: 120,
-  sortable: false,
-  renderCell: (params) => (
-    <>
-      <IconButton
-        size="small"
-        onClick={(e) => {
-          e.stopPropagation(); 
-          handleUpdate(params.row.id);
-        }}
-        sx={{ color: "#000000", mr: 1 }}
-      >
-        <EditIcon fontSize="small" />
-      </IconButton>
-      <IconButton
-        size="small"
-        onClick={(e) => {
-          e.stopPropagation(); 
-          handleDelete(params.row.id);
-        }}
-        sx={{ color: "#000000" }}
-      >
-        <DeleteIcon fontSize="small" />
-      </IconButton>
-    </>
-  ),
-}
+      field: "actions",
+      headerName: "ACTIONS",
+      width: 120,
+      sortable: false,
+      renderCell: (params) => (
+        <>
+          <IconButton
+            size="small"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleUpdate(params.row._id);
+            }}
+            sx={{ color: "#000000", mr: 1 }}
+          >
+            <EditIcon fontSize="small" />
+          </IconButton>
+          <IconButton
+            size="small"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleDelete(params.row._id);
+            }}
+            sx={{ color: "#000000" }}
+          >
+            <DeleteIcon fontSize="small" />
+          </IconButton>
+        </>
+      ),
+    },
   ];
 
   useEffect(() => {
     async function fetchProducts() {
-      const products = await getProducts();
-      dispatch(setProduct(products));
+      try {
+        const products = await getProducts();
+        dispatch(setProduct(products));
+      } catch (error) {
+        dispatch(
+          snackbarOpen({
+            message: error.message,
+          }),
+        );
+      }
     }
-
     fetchProducts();
   }, [dispatch]);
+
+
   return (
     <Box
       sx={{
@@ -259,6 +269,7 @@ export default function AdminProducts() {
         <DataGrid
           rows={products}
           columns={columns}
+          getRowId={(row) => row._id}
           autoHeight
           rowHeight={64}
           pageSizeOptions={[5, 6]}

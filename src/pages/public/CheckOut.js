@@ -4,7 +4,7 @@ import { fetchCart } from "../../redux/cart/cartItemSlice";
 import AddressForm from "./AddressForm";
 
 import { setAddress } from "../../redux/address/addressSlice";
-import { snackbarOpen} from "../../redux/user/snackbarSlice";
+import { snackbarOpen } from "../../redux/user/snackbarSlice";
 import api from "../../api/axiosInstance";
 
 function CheckoutPage() {
@@ -39,7 +39,12 @@ function CheckoutPage() {
         await initiatePayment();
       }
     } catch (err) {
-      handleOpen("Something went wrong");
+      console.log("error", err);
+      if (err?.errors) {
+        handleOpen(err.errors[0].msg);
+      } else {
+        handleOpen(err.message);
+      }
     }
   };
 
@@ -75,7 +80,6 @@ function CheckoutPage() {
   return (
     <div className="bg-white min-h-screen flex justify-center">
       <div className="max-w-6xl w-full mx-auto p-6">
-      
         <h1 className="text-3xl font-semibold text-center mb-4">Checkout</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

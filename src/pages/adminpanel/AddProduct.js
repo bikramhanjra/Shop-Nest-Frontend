@@ -3,7 +3,7 @@ import { Box, Typography, TextField, Button, Paper } from "@mui/material";
 import Autocomplete from "@mui/material/Autocomplete";
 import { useSelector, useDispatch } from "react-redux";
 import { getProducts } from "../../service/AdminProductService";
-import { setProduct} from "../../redux/product/productSlice";
+import { setProduct } from "../../redux/product/productSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   addProduct,
@@ -14,7 +14,6 @@ import api from "../../api/axiosInstance";
 import { resetSnackbar, snackbarOpen } from "../../redux/user/snackbarSlice";
 
 export default function AddProduct() {
-  const product = useSelector((state) => state.product.product);
   const productForm = useSelector((state) => state.adminProduct.product);
 
   const [category, setCategory] = useState([]);
@@ -57,25 +56,27 @@ export default function AddProduct() {
   useEffect(() => {
     if (!id) return;
 
-    const selectedProduct = product.find(
-      (item) => String(item.id) === String(id),
-    );
+    const fetchProduct = async () => {
+      try {
+        const response = await api.get(`/adminProduct/getById/${id}`);
+        const selectedProduct = response.data.data;
+        dispatch(
+          setProductForEdit({
+            ...selectedProduct,
+            name: selectedProduct.title,
+            discount: selectedProduct.discountPercentage,
+            images: selectedProduct.images?.images || [],
+            category: selectedProduct.category?.categoryName || "",
+            brand: selectedProduct.brand?.brandName || "",
+          }),
+        );
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
-    if (selectedProduct) {
-      dispatch(
-        setProductForEdit({
-          ...selectedProduct,
-
-          images: Array.isArray(selectedProduct.images)
-            ? selectedProduct.images.join(", ")
-            : "",
-
-          category: selectedProduct.category || "",
-          brand: selectedProduct.brand || "",
-        }),
-      );
-    }
-  }, [id, product, dispatch]);
+    fetchProduct();
+  }, [id, dispatch]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -101,13 +102,12 @@ export default function AddProduct() {
 
     const payload = {
       ...productForm,
-
-      images: productForm.images
+      images: Array.isArray(productForm.images)
         ? productForm.images
-            .split(",")
+        : productForm.images
+            ?.split(",")
             .map((img) => img.trim())
-            .filter(Boolean)
-        : [],
+            .filter(Boolean) || [],
     };
 
     try {
@@ -248,14 +248,23 @@ export default function AddProduct() {
             />
 
             <Autocomplete
+              freeSolo
+              sx={inputStyle}
               options={category.map((item) => item.categoryName)}
               value={productForm.category || ""}
-              sx={inputStyle}
               onChange={(event, value) => {
                 dispatch(
                   addProduct({
                     name: "category",
                     value: value || "",
+                  }),
+                );
+              }}
+              onInputChange={(event, newInputValue) => {
+                dispatch(
+                  addProduct({
+                    name: "category",
+                    value: newInputValue,
                   }),
                 );
               }}
@@ -265,14 +274,23 @@ export default function AddProduct() {
             />
 
             <Autocomplete
+              freeSolo
+              sx={inputStyle}
               options={brand.map((item) => item.brandName)}
               value={productForm.brand || ""}
-              sx={inputStyle}
               onChange={(event, value) => {
                 dispatch(
                   addProduct({
                     name: "brand",
                     value: value || "",
+                  }),
+                );
+              }}
+              onInputChange={(event, newInputValue) => {
+                dispatch(
+                  addProduct({
+                    name: "brand",
+                    value: newInputValue,
                   }),
                 );
               }}

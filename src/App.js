@@ -20,6 +20,8 @@ import ProductDetail from "./pages/public/ProductDetail.js";
 import Snackbar from "@mui/material/Snackbar";
 import { useSelector, useDispatch } from "react-redux";
 import { snackbarClose } from "../src/redux/user/snackbarSlice.js";
+import OrderSuccess from "./pages/public/OrderSuccess.js";
+import OrderFailure from "./pages/public/OrderFailure.js";
 
 function App() {
   const snackbar = useSelector((state) => state.snackbar.snackbar);
@@ -47,6 +49,8 @@ function App() {
             <Route path="/about" element={<AboutUs />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/order-success" element={<OrderSuccess />} />
+            <Route path="/order-failure" element={<OrderFailure />} />
             <Route path="*" element={<PageNotFound />} />
           </Route>
 

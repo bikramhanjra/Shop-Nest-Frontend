@@ -1,9 +1,9 @@
 import api from "../api/axiosInstance";
 
 export const getProducts = async () => {
-  const res = await api.get("/product/get");
+  const res = await api.get("/adminProduct");
   return res.data.data.map((item) => ({
-    id: item._id,
+    _id: item._id,
     thumbnail: item.thumbnail,
     name: item.title,
     category: item.category?.categoryName,

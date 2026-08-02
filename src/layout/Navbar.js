@@ -10,12 +10,12 @@ import MenuItem from "@mui/material/MenuItem";
 import Menu from "@mui/material/Menu";
 import Logo from "../images/logo.png";
 import SearchIcon from "@mui/icons-material/Search";
-import AccountCircle from "@mui/icons-material/AccountCircle";
-import HomeIcon from '@mui/icons-material/Home';
-import InfoIcon from '@mui/icons-material/Info';
-import ContactSupportIcon from '@mui/icons-material/ContactSupport';
-import InventoryIcon from '@mui/icons-material/Inventory';
+import HomeIcon from "@mui/icons-material/Home";
+import InfoIcon from "@mui/icons-material/Info";
+import ContactSupportIcon from "@mui/icons-material/ContactSupport";
+import InventoryIcon from "@mui/icons-material/Inventory";
 import MoreIcon from "@mui/icons-material/MoreVert";
+import LogoutIcon from "@mui/icons-material/Logout";
 import { Link } from "react-router-dom";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useDispatch } from "react-redux";
@@ -72,10 +72,6 @@ export default function PrimarySearchAppBar() {
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
 
-  const handleProfileMenuOpen = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
   const handleMobileMenuClose = () => {
     setMobileMoreAnchorEl(null);
   };
@@ -84,10 +80,6 @@ export default function PrimarySearchAppBar() {
     setAnchorEl(null);
     handleMobileMenuClose();
     navigate("/profile");
-  };
-  const handleMenu2Close = () => {
-    setAnchorEl(null);
-    handleMobileMenuClose();
   };
 
   const handleMobileMenuOpen = (event) => {
@@ -99,7 +91,6 @@ export default function PrimarySearchAppBar() {
     dispatch(resetUser());
     navigate("/login");
   };
-
 
   const menuId = "primary-search-account-menu";
   const renderMenu = (
@@ -117,11 +108,7 @@ export default function PrimarySearchAppBar() {
       }}
       open={isMenuOpen}
       onClose={handleMenuClose}
-    >
-      <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-      <MenuItem onClick={handleMenu2Close}>My account</MenuItem>
-      <MenuItem onClick={handleLogOut}>Log out</MenuItem>
-    </Menu>
+    ></Menu>
   );
 
   const mobileMenuId = "primary-search-account-menu-mobile";
@@ -141,45 +128,52 @@ export default function PrimarySearchAppBar() {
       open={isMobileMenuOpen}
       onClose={handleMobileMenuClose}
     >
-      <MenuItem>
-        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-          <HomeIcon/>
-        </IconButton>
-        <p>Home</p>
-      </MenuItem>
+      <Link to={"/"}>
+        <MenuItem>
+          <IconButton
+            size="large"
+            aria-label="show 4 new mails"
+            color="inherit"
+          >
+            <HomeIcon />
+          </IconButton>
+          <p>Home</p>
+        </MenuItem>
+      </Link>
 
-      <MenuItem>
-        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-          <InfoIcon/>
-        </IconButton>
-        <p>About</p>
-      </MenuItem>
+      <Link to={"/about"}>
+        <MenuItem>
+          <IconButton
+            size="large"
+            aria-label="show 4 new mails"
+            color="inherit"
+          >
+            <InfoIcon />
+          </IconButton>
+          <p>About</p>
+        </MenuItem>
+      </Link>
 
+      <Link to={"/contact"}>
       <MenuItem>
         <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-          <ContactSupportIcon/>
+          <ContactSupportIcon />
         </IconButton>
         <p>Contact Us</p>
-      </MenuItem>
+      </MenuItem></Link>
 
-      <MenuItem>
+      <Link to={'/product'}><MenuItem>
         <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-          <InventoryIcon/>
+          <InventoryIcon />
         </IconButton>
         <p>Product</p>
-      </MenuItem>
+      </MenuItem></Link>
 
-      <MenuItem onClick={handleProfileMenuOpen}>
-        <IconButton
-          size="large"
-          aria-label="account of current user"
-          aria-controls="primary-search-account-menu"
-          aria-haspopup="true"
-          color="inherit"
-        >
-          <AccountCircle />
+      <MenuItem onClick={handleLogOut}>
+        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
+          <LogoutIcon />
         </IconButton>
-        <p>Profile</p>
+        <p>Logout</p>
       </MenuItem>
     </Menu>
   );
@@ -252,19 +246,19 @@ export default function PrimarySearchAppBar() {
               inputProps={{ "aria-label": "search" }}
             />
           </Search>
+
           <Box sx={{ flexGrow: 1 }} />
           <Box sx={{ display: { xs: "none", md: "flex" } }}>
-            <IconButton
-              size="large"
-              edge="end"
-              aria-label="account of current user"
-              aria-controls={menuId}
-              aria-haspopup="true"
-              onClick={handleProfileMenuOpen}
-              color="inherit"
+            <MenuItem
+              onClick={handleLogOut}
+              style={{
+                textDecoration: "none",
+                color: "white",
+                display: "flex",
+              }}
             >
-              <AccountCircle />
-            </IconButton>
+              Logout <LogoutIcon />
+            </MenuItem>
           </Box>
           <Box sx={{ display: { xs: "flex", md: "none" } }}>
             <IconButton
